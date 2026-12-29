@@ -2,11 +2,13 @@
 
 **Find out whether you can enter a contest before you spend a week on the entry.**
 
-You say what you are looking for. Every morning Contest Finder searches for open contests, reads each organizer's own rules, and messages you the ones worth your time. It only says "You can enter" when sentences on the official page back it up, and it shows you those sentences.
+You say what you are looking for. Every morning Contest Finder searches for open contests, checks the organizer's own pages, and messages you the ones worth your time. It only says "You can enter" when sentences on the official page back it up, and it shows you those sentences.
 
 It runs on a [Fly.io Sprite](https://fly.io/sprites), sends messages through a Sprites Telegram connector, and was built during Hack-mas 2026.
 
 **Try it:** [replay of a real search](https://demo--pencari-lomba--default--novita-komalasari.sprites.app). No sign-in, no AI runs, nothing is saved.
+
+**Watch:** [the 72 second demo video](https://x.com/ovynovi91/status/2137915237617807686).
 
 ## Why
 
@@ -22,6 +24,8 @@ I enter AI film and game contests from Indonesia. The posts that announce them t
 | Closed | The submission date has passed |
 | Could not read | The site blocks automated reading, so it does not guess |
 
+A result that turns out not to be a contest is dropped without a stamp.
+
 Then you choose. **Add to my agenda** gives you a calendar file and Telegram reminders 7, 3 and 1 day before the deadline, shown in your own time zone. **Skip** means it is not searched again. Nothing is registered or submitted for you.
 
 ## One real run
@@ -30,7 +34,7 @@ Then you choose. **Add to my agenda** gives you a calendar file and Telegram rem
 
 | Candidate | Stamp | Why |
 |---|---|---|
-| Runway AI Festival 2027 | You can enter | Country, free entry and age each matched a sentence on the official pages |
+| Runway AI Festival 2027 | You can enter | Deadline, country, free entry and age each matched a sentence on the official pages |
 | International AI Startup Challenge | Not for you | Free and open worldwide, but only for students aged 13 to 18 |
 | AIGC Singapore 2026 | Closed | Deadline passed on 24 December, and entry costs USD 350 per team |
 | Chicago AI Film Festival, Bali International AI Film Festival, Global Game Jam | Could not read | Their sites block automated reading |
