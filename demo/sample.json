@@ -1,0 +1,233 @@
+{
+ "recordedAt": "2026-12-29T12:56:32.489Z",
+ "wishes": {
+  "want": "AI hackathons, AI film festivals and AI game jams with prizes or credits. Mix all three kinds.",
+  "country": "Indonesia",
+  "about": "Adult, works alone",
+  "freeOnly": true,
+  "avoid": "cryptocurrency or web3",
+  "language": "English",
+  "timeZone": "Asia/Makassar",
+  "maxResults": 5
+ },
+ "events": [
+  {
+   "step": "search",
+   "text": "Searching the web for open contests"
+  },
+  {
+   "step": "found",
+   "text": "7 candidates found"
+  },
+  {
+   "step": "read",
+   "text": "Reading the rules: Runway AI Festival (AIF) 2027"
+  },
+  {
+   "step": "result",
+   "result": {
+    "name": "Runway AI Festival 2027",
+    "url": "https://aif.runway.com/",
+    "foundOn": "https://x.com/runwayml/status/2016511965972046236",
+    "prize": "cash and Runway credits: up to $50,000 for film, $10,000 for gaming/design/fashion/advertising",
+    "fee": "Free",
+    "summary": "You create AI-generated films, games, designs, or other creative projects and submit them for judging",
+    "pagesRead": 3,
+    "listing": false,
+    "verdict": "enter",
+    "checks": [
+     {
+      "kind": "country",
+      "requirement": "You must be from a country where the festival is not prohibited",
+      "status": "pass",
+      "quote": "open to residents of any location where AIF is not prohibited or restricted by law",
+      "source": "https://aif.runway.com/terms-film",
+      "note": "Indonesia is not on the exclusion list"
+     },
+     {
+      "kind": "fee",
+      "requirement": "Entry is free with no payment required",
+      "status": "pass",
+      "quote": "NO PURCHASE OR PAYMENT OF ANY KIND IS NECESSARY TO ENTER OR WIN",
+      "source": "https://aif.runway.com/terms-film",
+      "note": "Fully matches your requirement for free entry"
+     },
+     {
+      "kind": "limit",
+      "requirement": "You must be at least 18 years old",
+      "status": "pass",
+      "quote": "who are eighteen years of age or older (or the local age of majority in the jurisdiction where the participant resides, if higher than 18) at the time of entry",
+      "source": "https://aif.runway.com/terms-film",
+      "note": "You are an adult so this requirement is met"
+     }
+    ],
+    "deadline": {
+     "iso": "2027-04-05T11:59:59-04:00",
+     "raw": "The AIF entry period begins on November 18th, 2026 at 9:00:00 AM ET and ends on April 5th, 2027 at 11:59:59 AM ET",
+     "local": "5 Apr 2027, 23:59 (Asia/Makassar)",
+     "daysLeft": 97,
+     "source": "https://aif.runway.com/terms-film"
+    }
+   }
+  },
+  {
+   "step": "read",
+   "text": "Reading the rules: Chicago AI Film Festival 2027"
+  },
+  {
+   "step": "result",
+   "result": {
+    "name": "Chicago AI Film Festival 2027",
+    "url": "https://filmfreeway.com/PlaygroundPastime_Chicago",
+    "foundOn": "https://x.com/flickartHQ/status/2120562198447821167",
+    "verdict": "unread",
+    "checks": [],
+    "deadline": {},
+    "summary": "This site blocks automated reading, so I will not guess. Open it and read the rules yourself."
+   }
+  },
+  {
+   "step": "read",
+   "text": "Reading the rules: Bali International AI Film Festival (BIAIFF) 2026"
+  },
+  {
+   "step": "result",
+   "result": {
+    "name": "Bali International AI Film Festival (BIAIFF) 2026",
+    "url": "https://filmfreeway.com/festivals/85904",
+    "foundOn": "https://www.instagram.com/biaiff.official/",
+    "verdict": "unread",
+    "checks": [],
+    "deadline": {},
+    "summary": "This site blocks automated reading, so I will not guess. Open it and read the rules yourself."
+   }
+  },
+  {
+   "step": "read",
+   "text": "Reading the rules: Global Game Jam 2027"
+  },
+  {
+   "step": "result",
+   "result": {
+    "name": "Global Game Jam 2027",
+    "url": "https://globalgamejam.org/",
+    "foundOn": null,
+    "verdict": "unread",
+    "checks": [],
+    "deadline": {},
+    "summary": "This site blocks automated reading, so I will not guess. Open it and read the rules yourself."
+   }
+  },
+  {
+   "step": "read",
+   "text": "Reading the rules: Jabali AI Game Jam (GDC 2026 & Ongoing)"
+  },
+  {
+   "step": "skip",
+   "text": "Not a contest: Jabali AI Game Jam (GDC 2026 & Ongoing)"
+  },
+  {
+   "step": "read",
+   "text": "Reading the rules: AIGC Singapore 2026 - Indonesia Track"
+  },
+  {
+   "step": "result",
+   "result": {
+    "name": "AIGC Singapore 2026 — 9th Edition",
+    "url": "https://www.aigc-singapore.com/",
+    "foundOn": null,
+    "prize": "Medals (Grand Prix, Gold, Silver, Bronze), certificates, and global recognition",
+    "fee": "USD $350 (online) or USD $650 (on-site) per team",
+    "summary": "You submit an AI project solving a real-world problem to compete for medals and global recognition.",
+    "pagesRead": 1,
+    "listing": false,
+    "verdict": "closed",
+    "checks": [
+     {
+      "kind": "country",
+      "requirement": "Open globally; Indonesia supported by official partner",
+      "status": "pass",
+      "quote": "CO-ORGANIZED BY AIGC Singapore & IYSA Indonesian Young Scientist Association · Official Indonesia Partner",
+      "source": "https://www.aigc-singapore.com/",
+      "note": "You're from Indonesia and there's an official partner (IYSA) supporting Indonesian entries"
+     },
+     {
+      "kind": "fee",
+      "requirement": "Free entry",
+      "status": "fail",
+      "quote": "USD $350 per team · up to 6 members",
+      "source": "https://www.aigc-singapore.com/",
+      "note": "You want free entry only, but online costs $350 USD minimum and on-site costs $650 USD"
+     }
+    ],
+    "deadline": {
+     "iso": "2026-12-24T23:59:00+08:00",
+     "raw": "Online deadline extended to Dec 24, 2026 (23:59 SGT)",
+     "local": "24 Dec 2026, 23:59 (Asia/Makassar)",
+     "daysLeft": -5,
+     "source": "https://www.aigc-singapore.com/"
+    }
+   }
+  },
+  {
+   "step": "read",
+   "text": "Reading the rules: International AI Startup Challenge (IASC)"
+  },
+  {
+   "step": "result",
+   "result": {
+    "name": "International AI Startup Challenge",
+    "url": "https://www.joiniasc.org/",
+    "foundOn": null,
+    "prize": "Digital certificates and badges; no cash or credits",
+    "fee": "Free",
+    "summary": "You build an AI-powered startup idea in 11 weeks and pitch it online against student teams worldwide.",
+    "pagesRead": 3,
+    "listing": false,
+    "verdict": "blocked",
+    "checks": [
+     {
+      "kind": "country",
+      "requirement": "Open to entrants from any country",
+      "status": "pass",
+      "quote": "Any student aged 13–18 anywhere in the world.",
+      "source": "https://www.joiniasc.org/",
+      "note": "Indonesia is accepted"
+     },
+     {
+      "kind": "fee",
+      "requirement": "Free entry with no submission cost",
+      "status": "pass",
+      "quote": "Registration is free. There is no entry fee, no submission fee, and nothing to buy at any stage.",
+      "source": "https://www.joiniasc.org/",
+      "note": "No fee matches your requirement"
+     },
+     {
+      "kind": "limit",
+      "requirement": "You must be a student aged 13–18",
+      "status": "fail",
+      "quote": "Any student aged 13–18 anywhere in the world.",
+      "source": "https://www.joiniasc.org/",
+      "note": "You're an adult; this contest is for students only"
+     }
+    ],
+    "deadline": {
+     "iso": null,
+     "raw": "The January 17 submission deadline is the same for everyone regardless of when you registered.",
+     "local": null,
+     "daysLeft": null,
+     "source": "https://www.joiniasc.org/"
+    }
+   }
+  },
+  {
+   "step": "search",
+   "text": "Searching again for more contests"
+  },
+  {
+   "step": "found",
+   "text": "0 candidates found"
+  }
+ ],
+ "message": "✅ You can enter: Runway AI Festival 2027\nYou create AI-generated films, games, designs, or other creative projects and submit them for judging\nPrize: cash and Runway credits: up to $50,000 for film, $10,000 for gaming/design/fashion/advertising\nDeadline: 5 Apr 2027, 23:59 (Asia/Makassar), 97 days left\nhttps://aif.runway.com/"
+}

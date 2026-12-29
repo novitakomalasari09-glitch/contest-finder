@@ -1,0 +1,14 @@
+{
+  "name": "contest-finder",
+  "version": "1.0.0",
+  "description": "A personal agent that reads a contest's rules before you enter, and proves every yes with a sentence from the official page.",
+  "private": true,
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node server.js",
+    "demo": "DEMO=1 node server.js",
+    "hunt": "node agent.js",
+    "test": "node --test test/run.test.js"
+  }
+}

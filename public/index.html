@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contest Finder reads the rules before you enter</title>
+<style>
+  @font-face{font-family:Atkinson;src:url(/fonts/atkinson.ttf);font-display:swap}
+  @font-face{font-family:Atkinson;font-weight:700;src:url(/fonts/atkinson-bold.ttf);font-display:swap}
+  @font-face{font-family:Bricolage;font-weight:200 800;src:url(/fonts/bricolage.ttf);font-display:swap}
+  :root{--desk:#e8edf4;--sheet:#fff;--ink:#14213d;--soft:#4e5a70;--rule:#c3ccda;--marker:#ffe14d;--go:#0f6b45;--warn:#8a5300;--stop:#a8261b;--focus:#1f5fd6}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--desk);color:var(--ink);font:17px/1.55 Atkinson,sans-serif}
+  main{max-width:720px;margin:auto;padding:28px 16px 80px}
+  h1,h2,h3{font-family:Bricolage,sans-serif;text-wrap:balance}
+  h1{font-size:clamp(34px,8vw,56px);font-weight:800;line-height:1.02;letter-spacing:-.02em;margin:6px 0 10px;max-width:13ch}
+  h2{font-size:23px;font-weight:700;line-height:1.2;margin:0}
+  h3{font-size:19px;font-weight:700;margin:32px 0 0}
+  .name{font-weight:700;margin:0}
+  .lead{color:var(--soft);margin:0 0 24px;max-width:46ch}
+  .sheet{background:var(--sheet);border:1px solid var(--rule);border-radius:4px;padding:20px;margin:14px 0}
+  form{display:grid;gap:14px}
+  label{display:grid;gap:4px;font-weight:700;font-size:15px}
+  input[type=text],textarea{font:inherit;font-weight:400;width:100%;padding:8px 2px;border:0;border-bottom:2px solid #7d889c;border-radius:0;background:transparent;color:inherit}
+  textarea{resize:vertical}
+  .row{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+  .check{display:flex;gap:8px;align-items:center}
+  .check input{width:20px;height:20px;accent-color:var(--ink)}
+  button{font:700 16px Atkinson,sans-serif;background:var(--ink);color:#fff;border:2px solid var(--ink);border-radius:4px;padding:11px 16px;cursor:pointer}
+  button.quiet{background:none;color:var(--ink);border-color:var(--rule)}
+  button:disabled{opacity:.55;cursor:wait}
+  a{color:inherit;text-underline-offset:3px}
+  :focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+  #log{color:var(--soft);font-size:15px;margin:16px 0;padding:0;list-style:none}
+  .top{display:flex;flex-wrap:wrap-reverse;gap:10px 16px;justify-content:space-between;align-items:flex-start}
+  .top h2{flex:1 1 260px}
+  .stamp{font:800 16px Bricolage,sans-serif;border:3px double currentColor;border-radius:6px;padding:3px 11px;transform:rotate(3deg);white-space:nowrap}
+  .new .stamp{animation:hit .3s ease-out}
+  @keyframes hit{from{transform:scale(1.8) rotate(-7deg);opacity:0}}
+  .enter{color:var(--go)}.check-v{color:var(--warn)}.blocked,.closed{color:var(--stop)}.unread,.faint{color:var(--soft)}
+  dl{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;margin:12px 0}
+  dt{color:var(--soft)}
+  dd{margin:0}
+  .proof{list-style:none;padding:0;margin:16px 0 0}
+  .proof li{border-top:1px solid var(--rule);padding:12px 0}
+  .proof b{display:inline-block;min-width:5.6em}
+  .yes b{color:var(--go)}.no b{color:var(--stop)}.maybe b{color:var(--warn)}
+  blockquote{margin:8px 0 0}
+  mark{background:linear-gradient(var(--marker),var(--marker)) no-repeat left center/0 88%;color:inherit;padding:0 3px;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-size .8s ease-out .15s}
+  mark.seen{background-size:100% 88%}
+  .phone pre{font:15px/1.5 Atkinson,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--desk);border-radius:14px 14px 14px 3px;padding:14px;margin:12px 0 0}
+  blockquote a{font-size:15px;margin-left:8px;color:var(--soft)}
+  .choose{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+  .skipped>*:not(.choose){opacity:.45}
+  .agenda ul{list-style:none;margin:10px 0 0;padding:0}
+  .agenda li{display:grid;grid-template-columns:76px 1fr auto;gap:12px;align-items:center;border-top:1px solid var(--rule);padding:12px 0}
+  .days{font:800 34px/1 Bricolage,sans-serif;text-align:center}
+  .days small{display:block;font:400 13px/1.3 Atkinson,sans-serif;color:var(--soft);margin-top:4px}
+  @media(max-width:560px){.row{grid-template-columns:1fr}.sheet{padding:16px}.agenda li{grid-template-columns:64px 1fr}.agenda li button{grid-column:2;justify-self:start}}
+  @media(prefers-reduced-motion:reduce){.new .stamp{animation:none}mark{transition:none}}
+</style>
+<main>
+  <p class="name">Contest Finder</p>
+  <h1>It reads the rules before you enter.</h1>
+  <p class="lead">Say what you are looking for. You only get a "yes" when a sentence on the official page proves it.</p>
+  <p id="demo" class="sheet" hidden></p>
+  <form id="f" class="sheet">
+    <label>What contests do you want?<textarea name="want" rows="2" required></textarea></label>
+    <div class="row">
+      <label>Country you live in<input type="text" name="country" required></label>
+      <label>Answer language<input type="text" name="language"></label>
+    </div>
+    <label>About you, if rules may ask (job, family, age)<input type="text" name="about"></label>
+    <label>Topics to avoid<input type="text" name="avoid"></label>
+    <label class="check"><input type="checkbox" name="freeOnly"> Free entry only</label>
+    <button>Find contests</button>
+  </form>
+  <section class="sheet agenda" id="agenda" hidden>
+    <h2>My agenda</h2>
+    <ul id="plan"></ul>
+    <p id="cal"><a href="/agenda.ics">Add to my phone calendar</a>. You get a reminder 7, 3 and 1 day before each deadline.</p>
+  </section>
+  <ul id="log" aria-live="polite"></ul>
+  <section id="out"></section>
+</main>
+<script>
+const $ = (s) => document.querySelector(s), form = $('#f'), out = $('#out'), log = $('#log');
+const STAMP = {enter:['enter','You can enter'],check:['check-v','Check first'],blocked:['blocked','Not for you'],closed:['closed','Closed'],unread:['unread','Could not read']};
+const PROOF = {pass:['yes','Yes'],fail:['no','No'],unclear:['maybe','Not proven']};
+function el(tag, text, cls){const n=document.createElement(tag); if(text) n.textContent=text; if(cls) n.className=cls; return n}
+function link(url, text){const a=el('a',text); if(/^https?:/.test(url)){a.href=url; a.target='_blank'; a.rel='noopener noreferrer'} return a}
+const left = (n) => n===1 ? 'day left' : 'days left';
+// The marker runs across a proof sentence the first time you see it.
+const marker = new IntersectionObserver((list)=>list.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen'); marker.unobserve(e.target)}}),{threshold:.6});
+// In the public demo nothing is saved: the agenda lives only in this tab.
+let demo = false, picked = []; const seen = new Map();
+async function decide(url, choice){
+  if(demo){
+    const r=seen.get(url); picked=picked.filter(i=>i.url!==url);
+    if(choice==='join') picked.push({url, name:r.name, local:r.deadline.local, daysLeft:r.deadline.daysLeft});
+    return showAgenda(picked);
+  }
+  const res=await fetch('/api/decide',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({url,choice})});
+  const data=await res.json(); if(!res.ok) throw new Error(data.error);
+  showAgenda(data.agenda);
+}
+function showAgenda(items){
+  $('#agenda').hidden=!items.length; const list=$('#plan'); list.textContent='';
+  for(const i of items){
+    const li=el('li'), count=el('div','','days'), info=el('div'), remove=el('button','Remove','quiet');
+    const open = i.local && i.daysLeft>=0;
+    count.append(open ? String(i.daysLeft) : '?', el('small', open ? left(i.daysLeft) : (i.local ? 'closed' : 'no date')));
+    info.append(link(i.url,i.name), el('div', i.local || 'Deadline not confirmed: check it yourself', 'faint'));
+    remove.onclick=()=>decide(i.url,'remove'); li.append(count,info,remove); list.append(li);
+  }
+}
+function choices(r, article){
+  const row=el('div','','choose'), join=el('button','Add to my agenda'), skip=el('button','Skip','quiet'), note=el('span','Nothing is registered for you.','faint');
+  note.setAttribute('role','status');
+  const run=async(choice)=>{try{await decide(r.url,choice); note.textContent=choice==='join'?'Added to my agenda.':'Skipped. It will not be searched again.'; article.classList.toggle('skipped',choice==='skip')}catch(err){note.textContent=err.message}};
+  join.onclick=()=>run('join'); skip.onclick=()=>run('skip');
+  if(!['blocked','closed'].includes(r.verdict)) row.append(join);
+  row.append(skip,note); return row;
+}
+function card(r){
+  const a=el('article','','sheet'), [cls,label]=STAMP[r.verdict], top=el('div','','top');
+  top.append(el('h2',r.name), el('span',label,'stamp '+cls));
+  a.append(top, el('p',r.summary));
+  if(r.foundOn){const s=el('p','Heard about it on '); s.append(link(r.foundOn,new URL(r.foundOn).hostname.replace('www.','')), '. The post is not used as proof.'); a.append(s)}
+  const facts=el('dl'), fact=(k,v)=>facts.append(el('dt',k), el('dd',v));
+  if(r.prize) fact('Prize',r.prize);
+  if(r.fee) fact('Entry fee',r.fee);
+  if(r.verdict!=='unread') fact('Deadline', r.deadline.local ? `${r.deadline.local}, ${r.deadline.daysLeft < 0 ? 'passed' : `${r.deadline.daysLeft} ${left(r.deadline.daysLeft)}`}` : (r.verdict === 'closed' && r.deadline.raw) || 'Not confirmed');
+  a.append(facts);
+  const ul=el('ul','','proof');
+  for(const c of r.checks){
+    const [tone,word]=PROOF[c.status], li=el('li','',tone);
+    li.append(el('b',word), ' '+c.requirement);
+    if(c.note) li.append(el('div',c.note,'faint'));
+    if(c.quote){const q=el('blockquote'); const m=el('mark',c.quote); marker.observe(m); q.append(m, link(c.source,'see the page')); li.append(q)}
+    else li.append(el('div','The official page has no sentence that proves this.','faint'));
+    ul.append(li);
+  }
+  if(r.checks.length) a.append(ul);
+  if(r.listing) a.append(el('p','This is a list site, not the organizer. Confirm the rules with the organizer.','check-v'));
+  else if(r.pagesRead) a.append(el('p',`${r.pagesRead} official ${r.pagesRead===1?'page':'pages'} read. A limit that is written elsewhere is not listed here.`,'faint'));
+  const p=el('p'); p.append(link(r.url, r.listing?'Open the page':'Open the official page')); a.append(p, choices(r,a)); return a;
+}
+function handle(e){
+  if(e.step==='result'){seen.set(e.result.url, e.result); const c=card(e.result); c.classList.add('new'); out.append(c)}
+  else if(e.step==='message'){const s=el('section','','sheet phone'); s.append(el('h2','What arrives on your phone'), el('pre',e.text)); out.append(s)}
+  else log.append(el('li',e.text));
+}
+let goLabel = 'Find contests';
+fetch('/api/state').then(r=>r.json()).then(({demo:replay,wishes,latest,agenda,skipped})=>{
+  showAgenda(agenda);
+  for(const k of ['want','country','language','about','avoid']) form.elements[k].value=wishes[k]||'';
+  form.elements.freeOnly.checked=!!wishes.freeOnly;
+  if(replay){
+    demo=true; goLabel='Replay the search'; form.querySelector('button').textContent=goLabel;
+    form.querySelectorAll('input,textarea').forEach(n=>n.disabled=true);
+    const day=new Date(replay.recordedAt).toLocaleDateString('en-GB',{dateStyle:'long'});
+    $('#demo').textContent=`Public demo: a replay of a real search from ${day}, with example wishes. Deadlines and days left are as of that day. No AI runs here and nothing you tap is saved; the real agent is private to its owner.`;
+    $('#demo').hidden=false;
+    $('#cal').textContent='In the private app this becomes a phone calendar file, with a Telegram reminder 7, 3 and 1 day before each deadline.';
+    return;
+  }
+  if(!latest){log.append(el('li','No search yet. Fill in your wishes, then press "Find contests".')); return}
+  out.append(el('h3','Last search, '+new Date(latest.at).toLocaleString('en-GB',{dateStyle:'medium',timeStyle:'short'})));
+  latest.results.forEach(r=>{const c=card(r); if(skipped.includes(r.url)) c.classList.add('skipped'); out.append(c)});
+}).catch(err=>log.append(el('li','Could not load your wishes: '+err.message+'. Reload the page.')));
+form.addEventListener('submit', async (ev)=>{
+  ev.preventDefault(); const button=form.querySelector('button'); button.disabled=true; button.textContent='Searching…'; out.textContent=''; log.textContent='';
+  if(demo){picked=[]; showAgenda(picked)}
+  const body=Object.fromEntries(new FormData(form)); body.freeOnly=form.elements.freeOnly.checked; body.timeZone=Intl.DateTimeFormat().resolvedOptions().timeZone;
+  try{
+    const res=await fetch('/api/hunt',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});
+    if(!res.ok) throw new Error((await res.json()).error);
+    const reader=res.body.getReader(), dec=new TextDecoder(); let buf='';
+    for(;;){const {value,done}=await reader.read(); if(done) break; buf+=dec.decode(value,{stream:true}); const lines=buf.split('\n'); buf=lines.pop(); lines.filter(Boolean).forEach(l=>handle(JSON.parse(l)))}
+  }catch(err){log.append(el('li','The search stopped: '+err.message+'. Press "Find contests" to try again.'))}
+  button.disabled=false; button.textContent=goLabel;
+});
+</script>
+</html>
